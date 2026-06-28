@@ -205,13 +205,13 @@ u_char ShortPauseChk()
 
 void PlyrCondChk()
 {
-    if (plyr_wrk.hp > 0 && plyr_wrk.hp <= 50 && plyr_wrk.se_deadly == -1)
+    if (plyr_wrk.hp > 0 && plyr_wrk.hp <= 1 && plyr_wrk.se_deadly == -1)
     {
         plyr_wrk.se_deadly = SeStartFix(SE_PLYR_DEADLY, 0, 0x1000, 0x1000, 0);
     }
     else if (plyr_wrk.se_deadly != -1)
     {
-        if (plyr_wrk.hp > 50)
+        if (plyr_wrk.hp > (u_short)(mikupan_configuration.hard_mode.enabled == true && mikupan_configuration.hard_mode.one_hit_death_enabled ? 50 : 1))
         {
             SeFadeFlame(plyr_wrk.se_deadly, 60, 0);
 
@@ -1053,7 +1053,7 @@ void PlyrNAnimeCtrl()
         {
             anime_no = 100;
         }
-        else if (psta & 0x80000 || plyr_wrk.hp < 51)
+        else if (psta & 0x80000 || plyr_wrk.hp < (u_short)(mikupan_configuration.hard_mode.enabled && mikupan_configuration.hard_mode.one_hit_death_enabled ? 51 : 4))
         {
             anime_no = PANI_DMG_STAND;
         }
@@ -1277,12 +1277,18 @@ void PlyrHPdwonCtrl()
 
         if (plyr_wrk.hp == 0)
         {
+            // Stone Mirror
             if (poss_item[8] > 0)
             {
                 poss_item[8] -= 1;
 
                 plyr_wrk.sta &= ~0x800;
                 plyr_wrk.sta |= 0x4000;
+
+                if (mikupan_configuration.hard_mode.enabled == true && mikupan_configuration.hard_mode.stone_mirror_enabled == false)
+                {
+                    return;
+                }
 
                 SeStartFix(SE_USEITEM, 0, 0x1000, 0x1000, 0);
 
@@ -1311,10 +1317,10 @@ void PlyrHPdwonCtrl()
     {
         plyr_wrk.hp += 5;
 
-        if (plyr_wrk.hp >= 500)
+        if (plyr_wrk.hp >= max_hp)
         {
             plyr_wrk.sta &= ~0x4000;
-            plyr_wrk.hp = 500;
+            plyr_wrk.hp = max_hp;
         }
     }
 }
@@ -2508,6 +2514,11 @@ u_short PhotoDmgChkSub(ENE_WRK *ew)
         ew->dmg_type = 0;
     }
 
+    if (mikupan_configuration.hard_mode.enabled && mikupan_configuration.hard_mode.half_damage_enabled)
+    {
+        /// Half Damage
+        ew->dmg >>= 1;
+    }
     return ew->dmg;
 }
 

@@ -114,7 +114,13 @@ MikuPan_Config mikupan_configuration = {
         }
     },
     "",
-    1
+    1,
+    {
+        0,
+        1,
+        1,
+        0
+    }
 };
 
 static int MikuPan_ConfigClampIndex(int value, int count, int fallback)
@@ -383,6 +389,14 @@ static void MikuPan_ConfigurationValidateInput(MikuPan_ConfigInput* input)
     }
 }
 
+static void MikuPan_ConfigurationValidateHardMode(MikuPan_ConfigHardMode* hardMode)
+{
+    hardMode->enabled = hardMode->enabled ? 1 : 0;
+    hardMode->half_damage_enabled = hardMode->half_damage_enabled ? 1 : 0;
+    hardMode->one_hit_death_enabled = hardMode->one_hit_death_enabled ? 1 : 0;
+    hardMode->stone_mirror_enabled = hardMode->stone_mirror_enabled ? 1 : 0;
+}
+
 void MikuPan_ConfigurationValidate(void)
 {
     MikuPan_ConfigurationValidateRenderer(&mikupan_configuration.renderer);
@@ -393,6 +407,7 @@ void MikuPan_ConfigurationValidate(void)
     MikuPan_ConfigurationValidateFirstPersonCamera(
         &mikupan_configuration.first_person_camera);
     MikuPan_ConfigurationValidateInput(&mikupan_configuration.input);
+    MikuPan_ConfigurationValidateHardMode(&mikupan_configuration.hard_mode);
 
     mikupan_configuration.selected_theme =
         MikuPan_ConfigClampIndex(mikupan_configuration.selected_theme,
