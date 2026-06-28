@@ -113,7 +113,8 @@ MikuPan_Config mikupan_configuration = {
         }
     },
     "",
-    1
+    1,
+    0
 };
 
 static int MikuPan_ConfigClampIndex(int value, int count, int fallback)
@@ -423,6 +424,8 @@ void MikuPan_ConfigurationValidate(void)
         mikupan_configuration.text_mods_enabled ? 1 : 0;
     mikupan_configuration.undub_enabled =
         mikupan_configuration.undub_enabled ? 1 : 0;
+    mikupan_configuration.hard_mode_enabled =
+        mikupan_configuration.hard_mode_enabled ? 1 : 0;
 }
 
 MIKUPAN_NAMESPACE_END

@@ -7,6 +7,8 @@ MIKUPAN_NAMESPACE_BEGIN
 
 u_int realtime_scene_flg = 0; // sdata
 u_int scene_bg_load_flg = 0; // sdata
+u_short max_hp = 500;
+float hp_scale = 500.0f;
 SYS_WRK sys_wrk = {0};
 TIME_WRK time_wrk = {0};
 OPTION_WRK opt_wrk = {0};

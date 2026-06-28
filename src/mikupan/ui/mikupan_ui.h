@@ -117,6 +117,8 @@ const char *MikuPan_GetFlashlightStyleOptionLabel(int index);
 int MikuPan_SelectFlashlightStyleOption(int index);
 int MikuPan_KeepFinderRaisedForApparitionsEnabled(void);
 void MikuPan_SetKeepFinderRaisedForApparitionsEnabled(int enabled);
+int MikuPan_IsHardModeEnabled(void);
+void MikuPan_SetHardModeEnabled(int enabled);
 float MikuPan_GetUiFontScale(void);
 void MikuPan_SetUiFontScale(float scale);
 const char *MikuPan_GetDataFolder(void);

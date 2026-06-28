@@ -782,7 +782,7 @@ void ItemUse(u_char item_no)
     break;
     case HP_RECOVER:
         /// Check if player is already max HP
-        if (plyr_wrk.hp == 500)
+        if (plyr_wrk.hp == max_hp)
         {
             //SeStartFix(SE_SEALING, 0, 0x1000, 0x1000, 1);
             break;
@@ -790,9 +790,9 @@ void ItemUse(u_char item_no)
 
         plyr_wrk.hp += item_use_dat[item_no].value1;
 
-        if (plyr_wrk.hp > 500)
+        if (plyr_wrk.hp > max_hp)
         {
-            plyr_wrk.hp = 500;
+            plyr_wrk.hp = max_hp;
         }
 
         if (item_use_dat[item_no].value0 != 0)
@@ -1081,8 +1081,9 @@ static void GageAnime(short int pos_x, short int pos_y, u_char alpha)
     {
         iew.gage_hp = plyr_wrk.hp;
     }
-    PutStsBar(0xe5U, 0x808080, alpha, plyr_wrk.hp / 500.0f);
-    PutStsBar(0xe8U, 0x808080, alpha, iew.gage_hp / 500.0f);
+
+    PutStsBar(0xe5U, 0x808080, alpha, plyr_wrk.hp / hp_scale);
+    PutStsBar(0xe8U, 0x808080, alpha, iew.gage_hp / hp_scale);
 }
 
 static void PutStsBar(u_char char_label, int rgb, u_char alp, float scl_x)
@@ -2623,9 +2624,10 @@ static void SttsRenew()
 {
     iew.hp_max_chk = 0;
 
+    // Stone mirror
     if (
         item_use_dat[menu_item_wrk[ig_menu_wrk.csr[1]].item_no].type == 3 &&
-        plyr_wrk.hp == 500
+        plyr_wrk.hp == max_hp
     )
     {
         iew.hp_max_chk = 1;

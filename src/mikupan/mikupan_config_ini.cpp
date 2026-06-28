@@ -385,6 +385,8 @@ bool TryLoadConfigurationFile(const std::filesystem::path& path)
                 mikupan_configuration.undub_disc_path,
                 sizeof(mikupan_configuration.undub_disc_path));
 
+    ApplyValue(ini, "hardmode", "enabled", mikupan_configuration.hard_mode_enabled);
+
     info_log("Loaded configuration from %s", MikuPanSave::PathGenericUtf8(path).c_str());
     return true;
 }
@@ -614,6 +616,7 @@ bool TrySaveConfigurationFile(const std::filesystem::path& path)
     ini.sections["paths"]["img_bd_path"] = mikupan_configuration.img_bd_path;
     SetValue(ini, "undub", "enabled", mikupan_configuration.undub_enabled);
     ini.sections["undub"]["disc_path"] = mikupan_configuration.undub_disc_path;
+    SetValue(ini, "hardmode", "enabled", mikupan_configuration.hard_mode_enabled);
 
     ini.generate(stream);
     if (!stream.good())

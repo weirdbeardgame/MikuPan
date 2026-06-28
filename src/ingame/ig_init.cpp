@@ -1,8 +1,9 @@
-#include "mikupan/mikupan_region.h"
-#include "common.h"
-#include "typedefs.h"
-#include "enums.h"
 #include "ig_init.h"
+#include "common.h"
+#include "enums.h"
+#include "mikupan/mikupan_region.h"
+#include "mikupan/mikupan_config.h"
+#include "typedefs.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -27,14 +28,14 @@
 
 #define PI 3.1415928f
 
-
 MIKUPAN_NAMESPACE_BEGIN
 
-typedef struct {
-	u_char mode;
-	u_char count;
-	u_char lock;
-	int load_id;
+typedef struct
+{
+    u_char mode;
+    u_char count;
+    u_char lock;
+    int load_id;
 } LOAD_START_WRK;
 
 LOAD_START_WRK load_start_wrk = {0};
@@ -66,7 +67,13 @@ void InitPlyr()
 {
     memset(&plyr_wrk, 0, sizeof(PLYR_WRK));
 
-    plyr_wrk.hp = 500;
+    if (mikupan_configuration.hard_mode_enabled)
+    {
+        max_hp = 5;
+        hp_scale = 5.0f;
+    }
+
+    plyr_wrk.hp = max_hp;
     plyr_wrk.spd = 5.5f;
     plyr_wrk.pr_info.se_foot = 0xff;
     plyr_wrk.dop.room_no = 0xff;
@@ -81,7 +88,12 @@ void InitPlyr2(int film_no)
 {
     memset(&plyr_wrk, 0, sizeof(PLYR_WRK));
 
-    plyr_wrk.hp = 500;
+    if (mikupan_configuration.hard_mode_enabled)
+    {
+        max_hp = 5;
+    }
+
+    plyr_wrk.hp = max_hp;
     plyr_wrk.spd = 5.5f;
     plyr_wrk.pr_info.se_foot = 0xff;
     plyr_wrk.dop.room_no = 0xff;
@@ -99,7 +111,7 @@ void InitPlyrAfterLoad(void)
 
 void InitEnemy(void)
 {
-    memset(ene_wrk , 0, 4 * sizeof(ENE_WRK));
+    memset(ene_wrk, 0, 4 * sizeof(ENE_WRK));
 
     InitRequestSpirit();
     InitRequestFly();
@@ -174,7 +186,8 @@ int LoadStartDataSet()
         {
             if (load_dat_wrk[load_start_wrk.count].file_no != 0xffff)
             {
-                load_start_wrk.load_id = MissionDataLoadReq(&load_dat_wrk[load_start_wrk.count]);
+                load_start_wrk.load_id =
+                    MissionDataLoadReq(&load_dat_wrk[load_start_wrk.count]);
                 load_start_wrk.mode = LOAD_START_MODE_DATA;
 
                 return 0;

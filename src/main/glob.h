@@ -50,6 +50,8 @@ extern ROOM_WRK room_wrk;
 extern u_char poss_item[200];
 extern u_char poss_file[4][50];
 extern u_char flm_exp_flg[5];
+extern u_short max_hp;
+extern float hp_scale;
 extern MAP_CAM_DAT map_cam_dat[500];
 extern MAP_CAM_DAT map_cam_dat2[500];
 extern MAP_CAM_DAT map_cam_dat3[300];

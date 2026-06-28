@@ -2525,6 +2525,17 @@ void MikuPan_BrowseDataFolderFromUi(void)
                              MikuPan_GetUiWindow(), start, false);
 }
 
+void MikuPan_SetHardModeEnabled(int enabled)
+{
+    mikupan_configuration.hard_mode_enabled = enabled;
+}
+
+int MikuPan_IsHardModeEnabled(void)
+{
+    return mikupan_configuration.hard_mode_enabled;
+}
+
+
 int MikuPan_SaveConfigurationFromUi(void)
 {
     return MikuPan_UiSaveConfiguration();

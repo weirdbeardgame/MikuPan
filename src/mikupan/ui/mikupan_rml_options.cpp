@@ -1174,6 +1174,11 @@ bool CrtOn(void)
     return crt != nullptr && crt->enabled != 0;
 }
 
+bool HardModeOn(void)
+{
+    return MikuPan_IsHardModeEnabled() != 0;
+}
+
 std::string RenderSizeNote(void)
 {
     char text[96];
@@ -1686,6 +1691,14 @@ Page SpecialPage(void)
         return T(MikuPan_XboxCostumeInstalledCount() != 0 ? "Re-import" : "Import");
     };
     rows.push_back(std::move(costumes));
+
+    rows.push_back(Heading("HardMode"));
+    rows.push_back(Toggle(
+        "HardMode",
+        Fixed("Enables a special extra difficult game mode. Note: Must be on before starting a new game"),
+        HardModeOn, [](bool on) { MikuPan_SetHardModeEnabled(on ? 1 : 0); }));
+
+
     return page;
 }
 
