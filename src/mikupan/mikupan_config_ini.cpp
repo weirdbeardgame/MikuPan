@@ -385,7 +385,10 @@ bool TryLoadConfigurationFile(const std::filesystem::path& path)
                 mikupan_configuration.undub_disc_path,
                 sizeof(mikupan_configuration.undub_disc_path));
 
-    ApplyValue(ini, "hardmode", "enabled", mikupan_configuration.hard_mode_enabled);
+    ApplyValue(ini, "hardmode", "enabled", mikupan_configuration.hard_mode.enabled);
+    ApplyValue(ini, "hardmode", "half_damage_enabled", mikupan_configuration.hard_mode.half_damage_enabled);
+    ApplyValue(ini, "hardmode", "one_hit_death_enabled", mikupan_configuration.hard_mode.one_hit_death_enabled);
+    ApplyValue(ini, "hardmode", "stone_mirror_enabled", mikupan_configuration.hard_mode.stone_mirror_enabled);
 
     info_log("Loaded configuration from %s", MikuPanSave::PathGenericUtf8(path).c_str());
     return true;
@@ -608,7 +611,7 @@ bool TrySaveConfigurationFile(const std::filesystem::path& path)
                      ("finder_action" + std::to_string(i)).c_str(),
                      mikupan_configuration.input.action_profile_finder[i]);
         }
-    }
+    } 
 
     ini.sections["paths"]["data_folder"] = mikupan_configuration.data_folder;
     ini.sections["paths"]["iso_path"] = mikupan_configuration.iso_path;
@@ -616,13 +619,18 @@ bool TrySaveConfigurationFile(const std::filesystem::path& path)
     ini.sections["paths"]["img_bd_path"] = mikupan_configuration.img_bd_path;
     SetValue(ini, "undub", "enabled", mikupan_configuration.undub_enabled);
     ini.sections["undub"]["disc_path"] = mikupan_configuration.undub_disc_path;
-    SetValue(ini, "hardmode", "enabled", mikupan_configuration.hard_mode_enabled);
+    SetValue(ini, "hardmode", "enabled", mikupan_configuration.hard_mode.enabled);    
+    SetValue(ini, "hardmode", "half_damage_enabled", mikupan_configuration.hard_mode.half_damage_enabled);
+    SetValue(ini, "hardmode", "one_hit_death_enabled", mikupan_configuration.hard_mode.one_hit_death_enabled);
+    SetValue(ini, "hardmode", "stone_mirror_enabled", mikupan_configuration.hard_mode.stone_mirror_enabled);
+
 
     ini.generate(stream);
     if (!stream.good())
     {
         info_log("Failed to write configuration file %s", MikuPanSave::PathGenericUtf8(path).c_str());
         return false;
+        
     }
 
     stream.close();

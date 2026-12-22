@@ -267,6 +267,14 @@ typedef struct
 
 typedef struct
 {
+    int enabled;
+    int one_hit_death_enabled;
+    int half_damage_enabled;
+    int stone_mirror_enabled;
+} MikuPan_ConfigHardMode;
+
+typedef struct
+{
     MikuPan_ConfigRenderer renderer;
     MikuPan_ConfigCrt crt;
     MikuPan_ConfigAudio audio;
@@ -296,7 +304,7 @@ typedef struct
     /// with the Japanese disc image, or IMG_HD.BIN of a folder of its files.
     int undub_enabled;
     char undub_disc_path[512];
-    int hard_mode_enabled;
+    MikuPan_ConfigHardMode hard_mode;
 } MikuPan_Config;
 
 enum MikuPan_PipelineType

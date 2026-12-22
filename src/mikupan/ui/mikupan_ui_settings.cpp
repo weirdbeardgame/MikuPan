@@ -2527,14 +2527,43 @@ void MikuPan_BrowseDataFolderFromUi(void)
 
 void MikuPan_SetHardModeEnabled(int enabled)
 {
-    mikupan_configuration.hard_mode_enabled = enabled;
+    mikupan_configuration.hard_mode.enabled = enabled;
 }
 
 int MikuPan_IsHardModeEnabled(void)
 {
-    return mikupan_configuration.hard_mode_enabled;
+    return mikupan_configuration.hard_mode.enabled;
 }
 
+void MikuPan_SetOneHitDeathEnabled(int enabled)
+{
+    mikupan_configuration.hard_mode.one_hit_death_enabled = enabled;
+}
+
+int MikuPan_IsOneHitDeathEnabled(void)
+{
+    return mikupan_configuration.hard_mode.one_hit_death_enabled;
+}
+
+void MikuPan_SetHalfDamageEnabled(int enabled)
+{
+    mikupan_configuration.hard_mode.half_damage_enabled = enabled;
+}
+
+int MikuPan_IsHalfDamageEnabled(void)
+{
+    return mikupan_configuration.hard_mode.half_damage_enabled;
+}
+
+void MikuPan_SetStoneMirrorEnabled(int enabled)
+{
+    mikupan_configuration.hard_mode.stone_mirror_enabled = enabled;
+}
+
+int MikuPan_IsStoneMirrorEnabled(void)
+{
+    return mikupan_configuration.hard_mode.stone_mirror_enabled;
+}
 
 int MikuPan_SaveConfigurationFromUi(void)
 {

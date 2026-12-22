@@ -788,15 +788,16 @@ void ItemUse(u_char item_no)
             //SeStartFix(SE_SEALING, 0, 0x1000, 0x1000, 1);
             break;
         }
-
-        if (!mikupan_configuration.hard_mode_enabled)
+    
+        if (mikupan_configuration.hard_mode.enabled && mikupan_configuration.hard_mode.one_hit_death_enabled)
         {
-            plyr_wrk.hp += item_use_dat[item_no].value1;
+            plyr_wrk.hp = max_hp;
         }
         else
         {
-            plyr_wrk.hp = 5;
-        }    
+            plyr_wrk.hp += item_use_dat[item_no].value1;
+        }
+
         if (plyr_wrk.hp > max_hp)
         {
             plyr_wrk.hp = max_hp;
@@ -2631,7 +2632,7 @@ static void SttsRenew()
 {
     iew.hp_max_chk = 0;
 
-    // Stone mirror
+    // Healing item, check if HP max no need to use it
     if (
         item_use_dat[menu_item_wrk[ig_menu_wrk.csr[1]].item_no].type == 3 &&
         plyr_wrk.hp == max_hp

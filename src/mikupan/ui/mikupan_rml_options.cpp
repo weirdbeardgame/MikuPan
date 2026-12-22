@@ -1694,10 +1694,24 @@ Page SpecialPage(void)
 
     rows.push_back(Heading("HardMode"));
     rows.push_back(Toggle(
-        "HardMode",
+        "Hard Mode",
         Fixed("Enables a special extra difficult game mode. Note: Must be on before starting a new game"),
         HardModeOn, [](bool on) { MikuPan_SetHardModeEnabled(on ? 1 : 0); }));
-
+    rows.push_back(When(
+        Toggle("One Hit Death", Fixed("Miku dies in one hit."),
+               [] { return MikuPan_IsOneHitDeathEnabled() != 0; },
+               [](bool on) { MikuPan_SetOneHitDeathEnabled(on ? 1 : 0); }),
+        HardModeOn));
+    rows.push_back(When(
+        Toggle("Half Damage", Fixed("Miku's Damage output is halved."),
+               [] { return MikuPan_IsHalfDamageEnabled() != 0; },
+               [](bool on) { MikuPan_SetHalfDamageEnabled(on ? 1 : 0); }),
+        HardModeOn));
+    rows.push_back(When(
+        Toggle("Stone Mirror Enabled", Fixed("Enables Stone Mirrors"),
+               [] { return MikuPan_IsStoneMirrorEnabled() != 0; },
+               [](bool on) { MikuPan_SetStoneMirrorEnabled(on ? 1 : 0); }),
+        HardModeOn));
 
     return page;
 }

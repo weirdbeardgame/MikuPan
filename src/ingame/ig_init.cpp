@@ -67,7 +67,7 @@ void InitPlyr()
 {
     memset(&plyr_wrk, 0, sizeof(PLYR_WRK));
 
-    if (mikupan_configuration.hard_mode_enabled)
+    if (mikupan_configuration.hard_mode.enabled && mikupan_configuration.hard_mode.one_hit_death_enabled)
     {
         max_hp = 5;
         hp_scale = 5.0f;
@@ -88,7 +88,7 @@ void InitPlyr2(int film_no)
 {
     memset(&plyr_wrk, 0, sizeof(PLYR_WRK));
 
-    if (mikupan_configuration.hard_mode_enabled)
+    if (mikupan_configuration.hard_mode.enabled && mikupan_configuration.hard_mode.one_hit_death_enabled)
     {
         max_hp = 5;
     }

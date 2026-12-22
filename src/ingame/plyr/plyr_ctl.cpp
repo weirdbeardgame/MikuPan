@@ -211,7 +211,7 @@ void PlyrCondChk()
     }
     else if (plyr_wrk.se_deadly != -1)
     {
-        if (plyr_wrk.hp > (u_short)(mikupan_configuration.hard_mode_enabled == true ? 50 : 1))
+        if (plyr_wrk.hp > (u_short)(mikupan_configuration.hard_mode.enabled == true && mikupan_configuration.hard_mode.one_hit_death_enabled ? 50 : 1))
         {
             SeFadeFlame(plyr_wrk.se_deadly, 60, 0);
 
@@ -1053,7 +1053,7 @@ void PlyrNAnimeCtrl()
         {
             anime_no = 100;
         }
-        else if (psta & 0x80000 || plyr_wrk.hp < (u_short)(mikupan_configuration.hard_mode_enabled == true ? 51 : 4))
+        else if (psta & 0x80000 || plyr_wrk.hp < (u_short)(mikupan_configuration.hard_mode.enabled == true && mikupan_configuration.hard_mode.one_hit_death_enabled == true ? 51 : 4))
         {
             anime_no = PANI_DMG_STAND;
         }
@@ -1281,11 +1281,13 @@ void PlyrHPdwonCtrl()
             if (poss_item[8] > 0)
             {
                 poss_item[8] -= 1;
-
-                if (mikupan_configuration.hard_mode_enabled)
+                
+                
+                if (mikupan_configuration.hard_mode.enabled == true && mikupan_configuration.hard_mode.stone_mirror_enabled == false)
                 {
                     SeStartFix(SE_USEITEM, 0, 0x1000, 0x1000, 0);
-                    return;
+                    SetPlyrAnime(64, 10);
+                    StartGameOver();
                 }
 
                 plyr_wrk.sta &= ~0x800;
@@ -1314,7 +1316,7 @@ void PlyrHPdwonCtrl()
             }
         }
     }
-    else if (plyr_wrk.sta & 0x4000 && !mikupan_configuration.hard_mode_enabled)
+    else if (plyr_wrk.sta & 0x4000)
     {
         plyr_wrk.hp += 5;
 
@@ -2515,10 +2517,10 @@ u_short PhotoDmgChkSub(ENE_WRK *ew)
         ew->dmg_type = 0;
     }
 
-    if (mikupan_configuration.hard_mode_enabled)
+    if (mikupan_configuration.hard_mode.enabled && mikupan_configuration.hard_mode.half_damage_enabled)
     {
         /// Half Damage
-        ew->dmg = ew->dmg >> 1;
+        ew->dmg >>= 1;
     }
     return ew->dmg;
 }
