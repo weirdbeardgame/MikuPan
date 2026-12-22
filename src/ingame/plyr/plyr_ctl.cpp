@@ -1277,9 +1277,16 @@ void PlyrHPdwonCtrl()
 
         if (plyr_wrk.hp == 0)
         {
+            // Stone Mirror
             if (poss_item[8] > 0)
             {
                 poss_item[8] -= 1;
+
+                if (mikupan_configuration.hard_mode_enabled)
+                {
+                    SeStartFix(SE_USEITEM, 0, 0x1000, 0x1000, 0);
+                    return;
+                }
 
                 plyr_wrk.sta &= ~0x800;
                 plyr_wrk.sta |= 0x4000;
@@ -1307,7 +1314,7 @@ void PlyrHPdwonCtrl()
             }
         }
     }
-    else if (plyr_wrk.sta & 0x4000)
+    else if (plyr_wrk.sta & 0x4000 && !mikupan_configuration.hard_mode_enabled)
     {
         plyr_wrk.hp += 5;
 

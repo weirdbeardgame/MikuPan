@@ -22,6 +22,7 @@
 #include "main/glob.h"
 #include "mikupan/mikupan_memory.h"
 #include "mikupan/io/mikupan_controller.h"
+#include "mikupan/mikupan_config.h"
 #include "mikupan/mikupan_utils.h"
 #include "mikupan/rendering/mikupan_renderer.h"
 #include "mikupan/ui/mikupan_ui.h"
@@ -788,8 +789,14 @@ void ItemUse(u_char item_no)
             break;
         }
 
-        plyr_wrk.hp += item_use_dat[item_no].value1;
-
+        if (!mikupan_configuration.hard_mode_enabled)
+        {
+            plyr_wrk.hp += item_use_dat[item_no].value1;
+        }
+        else
+        {
+            plyr_wrk.hp = 5;
+        }    
         if (plyr_wrk.hp > max_hp)
         {
             plyr_wrk.hp = max_hp;
