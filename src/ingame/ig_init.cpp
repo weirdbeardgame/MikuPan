@@ -91,6 +91,7 @@ void InitPlyr2(int film_no)
     if (mikupan_configuration.hard_mode.enabled && mikupan_configuration.hard_mode.one_hit_death_enabled)
     {
         max_hp = 5;
+        hp_scale = 5.0f;
     }
 
     plyr_wrk.hp = max_hp;

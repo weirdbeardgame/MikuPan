@@ -1281,17 +1281,15 @@ void PlyrHPdwonCtrl()
             if (poss_item[8] > 0)
             {
                 poss_item[8] -= 1;
-                
-                
+            
+                plyr_wrk.sta &= ~0x800;
+                plyr_wrk.sta |= 0x4000;
+
                 if (mikupan_configuration.hard_mode.enabled == true && mikupan_configuration.hard_mode.stone_mirror_enabled == false)
                 {
                     SeStartFix(SE_USEITEM, 0, 0x1000, 0x1000, 0);
-                    SetPlyrAnime(64, 10);
-                    StartGameOver();
+                    return;
                 }
-
-                plyr_wrk.sta &= ~0x800;
-                plyr_wrk.sta |= 0x4000;
 
                 SeStartFix(SE_USEITEM, 0, 0x1000, 0x1000, 0);
 

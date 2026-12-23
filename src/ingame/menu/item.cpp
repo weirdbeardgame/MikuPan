@@ -782,22 +782,9 @@ void ItemUse(u_char item_no)
         SeStartFix(SE_SEALING, 0, 0x1000, 0x1000, 1);
     break;
     case HP_RECOVER:
-        /// Check if player is already max HP
-        if (plyr_wrk.hp == max_hp)
-        {
-            //SeStartFix(SE_SEALING, 0, 0x1000, 0x1000, 1);
-            break;
-        }
     
-        if (mikupan_configuration.hard_mode.enabled && mikupan_configuration.hard_mode.one_hit_death_enabled)
-        {
-            plyr_wrk.hp = max_hp;
-        }
-        else
-        {
-            plyr_wrk.hp += item_use_dat[item_no].value1;
-        }
-
+        plyr_wrk.hp += item_use_dat[item_no].value1;
+        
         if (plyr_wrk.hp > max_hp)
         {
             plyr_wrk.hp = max_hp;
